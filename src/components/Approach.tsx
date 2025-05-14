@@ -7,9 +7,9 @@ import { CanvasRevealEffect } from "./ui/CanvasRevealEffect";
 
 const Approach = () => {
   return (
-    <section className="w-full py-20">
+    <section className="w-full py-16">
       <h1 className="heading">
-        My <span className="text-purple">approach</span>
+        Our <span className="text-purple">approach</span>
       </h1>
       <div className="my-20 flex w-full flex-col items-center justify-center gap-4 lg:flex-row">
         <Card

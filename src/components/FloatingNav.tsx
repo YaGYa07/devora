@@ -34,14 +34,10 @@ const FloatingNav = ({
     if (typeof current === "number") {
       const direction = current! - scrollYProgress.getPrevious()!;
 
-      if (scrollYProgress.get() < 0.05) {
+      if (scrollYProgress.get() < 0.01) {
         setVisible(false);
       } else {
-        if (direction < 0) {
-          setVisible(true);
-        } else {
-          setVisible(false);
-        }
+        setVisible(true);
       }
     }
   });
@@ -76,7 +72,7 @@ const FloatingNav = ({
           duration: 0.2,
         }}
         className={cn(
-          "flex max-w-fit md:min-w-[70vw] lg:min-w-fit fixed z-[5000] top-10 inset-x-0 mx-auto px-4 sm:px-10 py-2 sm:py-5 shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)] items-center justify-center space-x-2 sm:space-x-4 rounded-full",
+          "flex max-w-fit md:min-w-[70vw] lg:min-w-fit fixed z-[5000] top-10 inset-x-0 mx-auto px-4 sm:px-10 py-2 sm:py-5 shadow-[0px_2px_3px_-1px_rgba(0,0,0,0.1),0px_1px_0px_0px_rgba(25,28,33,0.02),0px_0px_0px_1px_rgba(25,28,33,0.08)] items-center justify-between space-x-2 sm:space-x-4 rounded-full",
           className
         )}
         style={{
@@ -85,33 +81,24 @@ const FloatingNav = ({
           border: "1px solid rgba(255, 255, 255, 0.125)",
         }}
       >
-        {navItems.map((navItem: NavItem, idx: number) => (
-          <Link
-            key={`link=${idx}`}
-            href={navItem.link}
-            className={cn(
-              "relative dark:text-neutral-50 items-center flex space-x-1 text-neutral-600 dark:hover:text-neutral-300 hover:text-neutral-500"
-            )}
-          >
-            <span className="block sm:hidden">{navItem.icon}</span>
-            <span className="!cursor-pointer text-sm">{navItem.name}</span>
-          </Link>
-        ))}
-        <Button
-          className="relative flex items-center justify-center gap-1 border border-neutral-200 px-3 py-1 text-xs font-semibold text-black sm:px-4 sm:py-2 sm:text-base dark:border-slate-800 dark:text-white"
-          duration={Math.floor(Math.random() * 10000) + 1000}
-          style={{
-            background: "rgb(4,7,29)",
-            backgroundColor:
-              "linear-gradient(90deg, rgba(4,7,29,1) 0%, rgba(12,14,35,1) 100%)",
-            borderRadius: `calc(1.75rem* 0.96)`,
-          }}
-          onClick={handleDownload}
-        >
-          <FaArrowDown />
-          <span className="hidden sm:block">Resume</span>
-          <span className="absolute inset-x-0 -bottom-px mx-auto h-px w-1/2 " />
-        </Button>
+        <div className="flex items-center mr-6">
+          <img src="/devora-logo.png" alt="Devora Logo" className="h-8 w-8 rounded-full mr-2" />
+          <span className="font-bold text-white text-lg tracking-wide">Devora</span>
+        </div>
+        <div className="flex items-center justify-center flex-1 space-x-6">
+          {navItems.map((navItem: NavItem, idx: number) => (
+            <Link
+              key={`link=${idx}`}
+              href={navItem.link}
+              className={cn(
+                "relative dark:text-neutral-50 items-center flex space-x-1 text-neutral-300 dark:hover:text-neutral-100 hover:text-white transition-colors duration-200 px-2 py-1 rounded-md hover:bg-white/10"
+              )}
+            >
+              <span className="block sm:hidden">{navItem.icon}</span>
+              <span className="!cursor-pointer text-base font-medium">{navItem.name}</span>
+            </Link>
+          ))}
+        </div>
       </motion.div>
     </AnimatePresence>
   );

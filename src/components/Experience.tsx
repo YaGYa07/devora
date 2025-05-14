@@ -4,9 +4,9 @@ import { Button } from "./ui/MovingBorders";
 
 const Experience = () => {
   return (
-    <section className="py-20" id="experience">
+    <section className="py-16" id="experience">
       <h1 className="heading">
-        My <span className="text-purple"> work Experiences</span>
+        Our <span className="text-purple">Experience in Fullstack Web, App & Cloud Solutions</span>
       </h1>
       <div className="mt-12 grid w-full grid-cols-1 gap-10 lg:grid-cols-4">
         {workExperience.map((card) => (

@@ -6,7 +6,7 @@ import { TextGenerateEffect } from "./ui/TextGenerateEffect";
 
 const Hero = () => {
   return (
-    <div className="pb-10 pt-[116px]">
+    <div className="pb-16 pt-7">
       <div>
         <Spotlight
           className="-left-10 -top-40 h-screen md:-left-32 md:-top-20"
@@ -29,40 +29,34 @@ const Hero = () => {
       </div>
       <div className="relative z-10 mb-10 flex justify-center">
         <div className="flex max-w-[89vw] flex-col items-center justify-center md:max-w-2xl lg:max-w-[60vw]">
-          {/* Photo container */}
+          {/* Logo container */}
           <div className="mb-6 flex justify-center">
             <div className="size-24 overflow-hidden rounded-full border-2 border-gray-300 md:size-32 lg:size-40">
-              {/* Replace the src with your photo URL */}
+              {/* Replace with Devora's logo */}
               <img
-                src="/github-profile.png"
-                alt="Khushal's Photo"
+                src="/devora-logo.png"
+                alt="Devora Logo"
                 className="size-full object-cover"
               />
             </div>
           </div>
           <h2 className="max-w-80 text-center text-lg uppercase tracking-widest text-blue-100">
-            Vikas&apos; Portfolio
+            <span className="font-bold">Devora</span> | Fullstack Web, App & Cloud Solutions
           </h2>
           <TextGenerateEffect
             className="text-center text-[40px] md:text-5xl lg:text-6xl"
-            words="Transforming Concepts into Seamless User Experiences"
+            words="Building Scalable Websites, Apps, and Cloud Solutions"
           />
           <p className="mb-4 text-center text-sm md:text-lg md:tracking-wider lg:text-2xl">
-            Hi, I&apos;m Vikas, a passionate Full-Stack Developer from India. I
-            specialize in building high-performance web applications using
-            technologies like Next.js, Node.js, MongoDB, AWS Lambda, Firebase,
-            and TypeScript.
+            Devora empowers businesses with robust fullstack development for web, mobile, and cloud platforms. We deliver end-to-end solutions—from modern websites and high-performance apps to scalable cloud infrastructure—tailored to your business needs.
           </p>
           <p className="mb-4 text-center text-sm md:text-lg md:tracking-wider lg:text-2xl">
-            I have hands-on experience with serverless architectures, real-time
-            notifications, scalable search with Algolia, and mobile development
-            using Flutter. My focus is always on delivering seamless user
-            experiences and writing clean, efficient code.
+            Whether you need a custom web application, a cross-platform mobile app, or cloud-native architecture, our team brings clarity, speed, and technical excellence to every project.
           </p>
 
-          <a href="#projects">
+          <a href="#experience">
             <MagicButton
-              title="Glance of my work"
+              title="Explore Our Services"
               icon={<FaLocationArrow />}
               position="right"
             />
