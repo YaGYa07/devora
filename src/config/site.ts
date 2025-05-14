@@ -1,36 +1,36 @@
 import { Icons } from "@/components/Icons";
 
 export const siteConfig = {
-  name: "Vikas Singh | Software Developer",
+  name: "Devora | Fullstack Web, App & Cloud Solutions",
   description:
-    "Vikas Singh is a Full Stack Developer who is passionate about building solutions and contributing to open source communities",
-  url: "https://portfolio-vdrl.vercel.app/",
+    "Devora empowers businesses with scalable, reliable, and innovative fullstack development for web, mobile, and cloud platforms. We deliver end-to-end digital solutions tailored to your goals.",
+  url: "https://www.devora.cloud/",
 
   author: {
-    name: "Vikas Singh",
-    avatar: "/github-profile.png",
-    bio: "Software Developer",
-    mail: "vikaskuntal10@gmail.com",
+    name: "Devora Team",
+    avatar: "/devora-logo.png",
+    bio: "Fullstack Web, App & Cloud Solutions",
+    mail: "contact@devora.cloud",
     description:
-      "Experienced software engineer with a strong background in full stack development, dedicated to delivering seamless and efficient web applications.",
+      "Devora specializes in building modern websites, high-performance apps, and scalable cloud infrastructure for businesses of all sizes.",
   },
 
   links: {
     github: {
       title: "Github",
-      href: "https://github.com/Vikas-Singh-10/",
+      href: "https://github.com/DevoraCloud/",
       icon: Icons.Github,
     },
 
     linkedin: {
       title: "Linkedin",
-      href: "https://www.linkedin.com/in/vikas-singh-336920226/",
+      href: "https://www.linkedin.com/company/devora-cloud/",
       icon: Icons.LinkedIn,
     },
 
     twitter: {
       title: "Twitter",
-      href: "https://x.com/VikasKunta38015",
+      href: "https://x.com/devoracloud",
       icon: Icons.Twitter,
     },
   },
