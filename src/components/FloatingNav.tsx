@@ -9,9 +9,6 @@ import {
   useMotionValueEvent,
   useScroll,
 } from "framer-motion";
-import { FaArrowDown } from "react-icons/fa";
-
-import { Button } from "./ui/MovingBorders";
 
 type NavItem = {
   name: string;
@@ -32,8 +29,6 @@ const FloatingNav = ({
 
   useMotionValueEvent(scrollYProgress, "change", (current) => {
     if (typeof current === "number") {
-      const direction = current! - scrollYProgress.getPrevious()!;
-
       if (scrollYProgress.get() < 0.01) {
         setVisible(false);
       } else {
@@ -41,21 +36,6 @@ const FloatingNav = ({
       }
     }
   });
-
-  const resumeLink =
-    "https://drive.google.com/file/d/1wy2A4K5E3X9eqGMoMHSezUMkRTyBPi77/view?usp=drive_link";
-
-  const handleDownload = async () => {
-    try {
-      const a = document.createElement("a");
-      a.href = resumeLink;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-    } catch (error) {
-      console.error("Download failed", error);
-    }
-  };
 
   return (
     <AnimatePresence mode="wait">
