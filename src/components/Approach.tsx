@@ -7,11 +7,11 @@ import { CanvasRevealEffect } from "./ui/CanvasRevealEffect";
 
 const Approach = () => {
   return (
-    <section className="w-full py-16">
+    <section className="w-full py-16 px-4">
       <h1 className="heading">
-        Our <span className="text-purple">approach</span>
+        Our <span className="text-purple">Approach</span>
       </h1>
-      <div className="my-20 flex w-full flex-col items-center justify-center gap-4 lg:flex-row">
+      <div className="my-12 flex w-full flex-col items-center justify-center gap-4 md:my-20 lg:flex-row">
         <Card
           title="Planning & Strategy"
           icon={<AceternityIcon order="Phase 1" />}

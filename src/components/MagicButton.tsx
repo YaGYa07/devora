@@ -13,14 +13,14 @@ const MagicButton = ({
 }) => {
   return (
     <button
-      className="relative inline-flex h-12 w-full overflow-hidden rounded-lg p-px focus:outline-none md:mt-10 md:w-60"
+      className="relative inline-flex h-10 w-full overflow-hidden rounded-lg p-px focus:outline-none sm:h-12 md:mt-6 md:w-60"
       onClick={handleClick}
     >
       <span className="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]" />
 
       <span
         className={`inline-flex size-full cursor-pointer items-center justify-center gap-2 rounded-lg
-             bg-slate-950 px-7 text-base font-medium text-white backdrop-blur-3xl ${otherClasses}`}
+             bg-slate-950 px-4 text-sm font-medium text-white backdrop-blur-3xl sm:px-7 sm:text-base ${otherClasses}`}
       >
         {position === "left" && icon}
         {title}

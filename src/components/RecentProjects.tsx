@@ -14,17 +14,17 @@ const RecentProjects = () => {
   };
 
   return (
-    <section className="py-16" id="projects">
+    <section className="py-16 px-4" id="projects">
       <h1 className="heading">
         A small selection of{" "}
         <span className="text-purple">recent projects</span>
       </h1>
-      <div className="flex flex-wrap items-center justify-center gap-x-24 gap-y-8 p-4">
+      <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-8 p-2 md:gap-x-24 md:p-4">
         {projects.map(
           ({ id, title, des, img, iconLists, siteLink, githubLink }) => (
             <div
               key={id}
-              className="flex h-[32rem] w-[80vw] items-center justify-center sm:h-[41rem] sm:w-[570px] lg:min-h-[32.5rem]"
+              className="flex h-[28rem] w-[90vw] items-center justify-center sm:h-[32rem] sm:w-[80vw] md:h-[41rem] md:w-[570px] lg:min-h-[32.5rem]"
             >
               <PinContainer
                 title="Github"

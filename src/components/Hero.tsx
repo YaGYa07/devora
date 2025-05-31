@@ -27,11 +27,11 @@ const Hero = () => {
          bg-white [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]"
         />
       </div>
-      <div className="relative z-10 mb-10 flex justify-center">
-        <div className="flex max-w-[89vw] flex-col items-center justify-center md:max-w-2xl lg:max-w-[60vw]">
+      <div className="relative z-10 mb-10 flex justify-center px-4">
+        <div className="flex max-w-[95vw] flex-col items-center justify-center md:max-w-2xl lg:max-w-[60vw]">
           {/* Logo container */}
-          <div className="mb-6 flex justify-center">
-            <div className="size-24 overflow-hidden rounded-full border-2 border-gray-300 md:size-32 lg:size-40">
+          <div className="mb-4 flex justify-center md:mb-6">
+            <div className="size-20 overflow-hidden rounded-full border-2 border-gray-300 sm:size-24 md:size-32 lg:size-40">
               {/* Replace with Devora's logo */}
               <img
                 src="/devora-logo.png"
@@ -40,17 +40,17 @@ const Hero = () => {
               />
             </div>
           </div>
-          <h2 className="max-w-80 text-center text-lg uppercase tracking-widest text-blue-100">
+          <h2 className="max-w-[90vw] text-center text-sm uppercase tracking-wide text-blue-100 sm:text-base md:text-lg md:tracking-widest">
             <span className="font-bold">Devora</span> | Fullstack Web, App & Cloud Solutions
           </h2>
           <TextGenerateEffect
-            className="text-center text-[40px] md:text-5xl lg:text-6xl"
+            className="text-center text-[28px] sm:text-[32px] md:text-5xl lg:text-6xl"
             words="Building Scalable Websites, Apps, and Cloud Solutions"
           />
-          <p className="mb-4 text-center text-sm md:text-lg md:tracking-wider lg:text-2xl">
+          <p className="mb-3 max-w-[90vw] text-center text-xs leading-relaxed sm:text-sm md:mb-4 md:text-lg md:tracking-wider lg:text-xl">
             Devora empowers businesses with robust fullstack development for web, mobile, and cloud platforms. We deliver end-to-end solutions—from modern websites and high-performance apps to scalable cloud infrastructure—tailored to your business needs.
           </p>
-          <p className="mb-4 text-center text-sm md:text-lg md:tracking-wider lg:text-2xl">
+          <p className="mb-6 max-w-[90vw] text-center text-xs leading-relaxed sm:text-sm md:mb-4 md:text-lg md:tracking-wider lg:text-xl">
             Whether you need a custom web application, a cross-platform mobile app, or cloud-native architecture, our team brings clarity, speed, and technical excellence to every project.
           </p>
 
