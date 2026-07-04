@@ -1,20 +1,29 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import animationData from "@/data/confetti.json";
+import Image from "next/image";
 import { cn } from "@/utils/cn";
+import { useInView } from "@/hooks/useInView";
 import { IoCopyOutline } from "react-icons/io5";
 import dynamic from "next/dynamic";
 
-// Dynamically import Lottie with no SSR
-const Lottie = dynamic(() => import("react-lottie"), { 
-  ssr: false,
-  loading: () => <div className="h-[200px] w-[400px]" /> 
-});
+const GridGlobe = dynamic(
+  () => import("./GridGlobe").then((m) => ({ default: m.GridGlobe })),
+  {
+    ssr: false,
+    loading: () => <div className="h-72 w-full" />,
+  }
+);
+
+const BackgroundGradientAnimation = dynamic(
+  () =>
+    import("./GradientBg").then((m) => ({
+      default: m.BackgroundGradientAnimation,
+    })),
+  { ssr: false }
+);
 
 import MagicButton from "../MagicButton";
-import { BackgroundGradientAnimation } from "./GradientBg";
-import { GridGlobe } from "./GridGlobe";
 
 export const BentoGrid = ({
   className,
@@ -56,40 +65,31 @@ export const BentoGridItem = ({
 }) => {
   const [copied, setCopied] = useState(false);
   const [mounted, setMounted] = useState(false);
-  const [showLottie, setShowLottie] = useState(false);
+  const [showConfetti, setShowConfetti] = useState(false);
+  const { ref: globeRef, inView: globeInView } = useInView();
   const leftLists = ["NextJs", "ReactJs", "Typescript"];
   const rightLists = ["Golang", "NodeJs", "Docker"];
-  
+
   useEffect(() => {
     setMounted(true);
   }, []);
 
   useEffect(() => {
     if (copied) {
-      setShowLottie(true);
+      setShowConfetti(true);
       const timer = setTimeout(() => {
-        setShowLottie(false);
+        setShowConfetti(false);
       }, 3000);
       return () => clearTimeout(timer);
     }
   }, [copied]);
-
-  const defaultOptions = {
-    loop: true,
-    autoplay: true,
-    animationData: animationData,
-    rendererSettings: {
-      preserveAspectRatio: "xMidYMid slice",
-    },
-    isClickToPauseDisabled: true
-  };
 
   const handleCopy = () => {
     if (typeof window !== "undefined") {
       const text = "vikaskuntal10@gmail.com";
       navigator.clipboard.writeText(text);
       setCopied(true);
-      setTimeout(() => setCopied(false), 3000); // Reset after 3 seconds
+      setTimeout(() => setCopied(false), 3000);
     }
   };
 
@@ -108,21 +108,27 @@ export const BentoGridItem = ({
       <div className={`${id === 6 && "flex justify-center"} h-full`}>
         <div className="absolute size-full">
           {img && (
-            <img
+            <Image
               src={img}
-              alt={img}
+              alt=""
+              fill
+              sizes="(max-width: 768px) 100vw, 50vw"
+              loading="lazy"
               className={cn(imgClassName, "object-cover object-center")}
             />
           )}
         </div>
         <div
-          className={`absolute -bottom-5 right-0 ${id === 5 && "w-full opacity-80"}`}
+          className={`absolute -bottom-5 right-0 ${id === 5 ? "w-full opacity-80" : ""}`}
         >
           {spareImg && (
-            <img
+            <Image
               src={spareImg}
-              alt={spareImg}
-              className={"size-full object-cover object-center"}
+              alt=""
+              width={400}
+              height={300}
+              loading="lazy"
+              className="size-full object-cover object-center"
             />
           )}
         </div>
@@ -143,7 +149,11 @@ export const BentoGridItem = ({
           <div className="z-10 max-w-96 font-sans text-lg font-bold lg:text-3xl">
             {title}
           </div>
-          {id === 2 && mounted && <GridGlobe />}
+          {id === 2 && mounted && (
+            <div ref={globeRef} className="absolute inset-0">
+              {globeInView && <GridGlobe />}
+            </div>
+          )}
           {id === 3 && (
             <div className="absolute -right-0 flex w-fit gap-1 lg:-right-0 lg:gap-3">
               <div className="flex flex-col gap-2 md:gap-3 lg:gap-3">
@@ -175,11 +185,14 @@ export const BentoGridItem = ({
           {id === 6 && mounted && (
             <div className="relative mt-5">
               <div className="absolute -bottom-5 right-0">
-                {showLottie && (
-                  <Lottie
-                    options={defaultOptions}
-                    height={200}
+                {showConfetti && (
+                  <Image
+                    src="/confetti.gif"
+                    alt=""
                     width={400}
+                    height={200}
+                    unoptimized
+                    className="pointer-events-none"
                   />
                 )}
               </div>

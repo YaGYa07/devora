@@ -1,12 +1,14 @@
-import { navItems } from "@/data";
+import { navItems } from "@/data/nav";
 
-import Approach from "@/components/Approach";
-import Experience from "@/components/Experience";
 import FloatingNav from "@/components/FloatingNav";
-import Footer from "@/components/Footer";
-import Grid from "@/components/Grid";
 import Hero from "@/components/Hero";
-import RecentProjects from "@/components/RecentProjects";
+import {
+  LazyApproach,
+  LazyExperience,
+  LazyFooter,
+  LazyGrid,
+  LazyRecentProjects,
+} from "@/components/LazySections";
 
 const Home = () => {
   return (
@@ -14,12 +16,11 @@ const Home = () => {
       <div className="w-full max-w-7xl">
         <FloatingNav navItems={navItems} />
         <Hero />
-        <Grid />
-        <RecentProjects />
-        {/* <Testimonial /> */}
-        <Experience />
-        <Approach />
-        <Footer />
+        <LazyGrid />
+        <LazyRecentProjects />
+        <LazyExperience />
+        <LazyApproach />
+        <LazyFooter />
       </div>
     </main>
   );

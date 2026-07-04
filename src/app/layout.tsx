@@ -3,9 +3,8 @@ import { Inter } from "next/font/google";
 
 import "@/styles/globals.css";
 
-import { SpeedInsights } from "@vercel/speed-insights/next";
-
 import { siteConfig } from "@/config/site";
+import { SpeedInsightsWrapper } from "@/components/SpeedInsightsWrapper";
 import { TailwindIndicator } from "@/components/TailwindIndicator";
 import { ThemeProvider } from "./provider";
 
@@ -64,7 +63,7 @@ export default function RootLayout({
           {children}
         </ThemeProvider>
         <TailwindIndicator />
-        <SpeedInsights />
+        {process.env.NODE_ENV === "production" && <SpeedInsightsWrapper />}
       </body>
     </html>
   );

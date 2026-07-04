@@ -13,7 +13,7 @@ export const gridItems = [
     className: "lg:col-span-3 md:col-span-6 md:row-span-4 lg:min-h-[60vh]",
     imgClassName: "w-full h-full",
     titleClassName: "justify-end",
-    img: "/b1.svg",
+    img: "/b1.webp",
     spareImg: "",
   },
   {
@@ -43,7 +43,7 @@ export const gridItems = [
     className: "lg:col-span-2 md:col-span-3 md:row-span-1",
     imgClassName: "",
     titleClassName: "justify-start",
-    img: "/grid.svg",
+    img: "/grid.webp",
     spareImg: "/b4.svg",
   },
 
@@ -54,8 +54,8 @@ export const gridItems = [
     className: "md:col-span-3 md:row-span-2",
     imgClassName: "absolute right-0 bottom-0 md:w-96 w-60",
     titleClassName: "justify-center md:justify-start lg:justify-center",
-    img: "/b5.svg",
-    spareImg: "/grid.svg",
+    img: "/b5.webp",
+    spareImg: "/grid.webp",
   },
   {
     id: 6,
@@ -69,61 +69,7 @@ export const gridItems = [
   },
 ];
 
-export const projects = [
-  {
-    id: 1,
-    title: "Vyloo - Medicine Delivery Platform",
-    des: "Vyloo is a medicine delivery platform designed with a focus on speed, scalability, and real-time tracking. I built a robust backend using Node.js and AWS Lambda, with a unified system for customer, merchant, and delivery partner apps.",
-    img: "/vyloo.png", // Replace with your actual image path
-    iconLists: [
-      "/nodejs.svg",
-      "/mongodb-icon.svg",
-      "/aws.svg",
-      "/typescript.svg",
-      "flutter.svg",
-    ],
-    siteLink: "https://vyloo.in", // Replace with your actual live site URL
-    githubLink: "", // Optional or leave blank
-  },
-  {
-    id: 2,
-    title: "Infinitunes - Music Streaming Platform",
-    des: "A web-based music streaming platform that allows users to listen to their favorite songs, create playlists, and discover new music.",
-    img: "/p6.png",
-    iconLists: [
-      "/next.svg",
-      "/tail.svg",
-      "/supabase-icon.png",
-      "/ts.svg",
-      "/vercel-light.png",
-    ],
-    siteLink: "https://infinitunes.rajputhemant.tech/",
-    githubLink: "",
-  },
-  {
-    id: 3,
-    title: "ALP Media - Digital Marketing Agency Website",
-    des: "Designed and developed a professional website for ALP Media using WordPress. The site showcases services, client case studies, and blog content, with a focus on SEO, responsiveness, and modern UI tailored for a marketing audience.",
-    img: "/alpmedia.png", // Replace with your actual image
-    iconLists: ["/wordpress.svg", "/php.svg", "/css.svg"],
-    siteLink: "https://alpmedia.in",
-    githubLink: "", // not needed for WordPress project
-  },
-  {
-    id: 4,
-    title: "Smart API Gateway",
-    des: "A high-performance API gateway built using Node.js and TypeScript to integrate Angel One's SmartAPI. It handles secure account linking, token generation, real-time order placements, and user portfolio management with robust request validation and caching. Designed to act as a single entry point for all trading-related operations, with built-in rate-limiting and modular architecture for easy scaling.",
-    img: "/smartapi.png",
-    iconLists: [
-      "/nodejs.svg",
-      "/typescript.svg",
-      "/tensorflow.svg",
-      "/redis.svg",
-    ],
-    siteLink: "https://github.com/Vikas-Singh-10/smart-api-gateway",
-    githubLink: "https://github.com/Vikas-Singh-10/smart-api-gateway",
-  },
-];
+export { projects } from "./projects";
 
 export const testimonials = [
   {

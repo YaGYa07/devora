@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { socialMedia } from "@/data";
 import { FaLocationArrow } from "react-icons/fa6";
 
@@ -30,11 +31,12 @@ const Footer = () => {
               className="bg-black-200 bg-opacity/75 border-black-300 flex size-10 cursor-pointer items-center justify-center rounded-lg border saturate-150 backdrop-blur-lg"
             >
               <a href={profile.link} target="_blank">
-                <img
+                <Image
                   src={profile.img}
-                  alt={`${profile.id}`}
-                  height={20}
+                  alt=""
                   width={20}
+                  height={20}
+                  loading="lazy"
                 />
               </a>
             </div>

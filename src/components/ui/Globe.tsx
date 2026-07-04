@@ -3,7 +3,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import countries from "@/data/globe.json";
 import { OrbitControls } from "@react-three/drei";
 import { Canvas, extend, Object3DNode, useThree } from "@react-three/fiber";
 import { Color, Fog, PerspectiveCamera, Scene, Vector3 } from "three";
@@ -65,6 +64,9 @@ interface WorldProps {
 let numbersOfRings = [0];
 
 export function Globe({ globeConfig, data }: WorldProps) {
+  const [countries, setCountries] = useState<{ features: object[] } | null>(
+    null
+  );
   const [globeData, setGlobeData] = useState<
     | {
         size: number;
@@ -94,6 +96,12 @@ export function Globe({ globeConfig, data }: WorldProps) {
     maxRings: 3,
     ...globeConfig,
   };
+
+  useEffect(() => {
+    import("@/data/globe.json").then((mod) => {
+      setCountries(mod.default as { features: object[] });
+    });
+  }, []);
 
   useEffect(() => {
     if (globeRef.current) {
@@ -153,7 +161,7 @@ export function Globe({ globeConfig, data }: WorldProps) {
   };
 
   useEffect(() => {
-    if (globeRef.current && globeData) {
+    if (globeRef.current && globeData && countries) {
       globeRef.current
         .hexPolygonsData(countries.features)
         .hexPolygonResolution(3)
@@ -166,7 +174,7 @@ export function Globe({ globeConfig, data }: WorldProps) {
         });
       startAnimation();
     }
-  }, [globeData]);
+  }, [globeData, countries]);
 
   const startAnimation = () => {
     if (!globeRef.current || !globeData) return;
@@ -220,7 +228,7 @@ export function Globe({ globeConfig, data }: WorldProps) {
       globeRef.current.ringsData(
         globeData.filter((d, i) => numbersOfRings.includes(i))
       );
-    }, 2000);
+    }, 4000);
 
     return () => {
       clearInterval(interval);
@@ -238,10 +246,10 @@ export function WebGLRendererConfig() {
   const { gl, size } = useThree();
 
   useEffect(() => {
-    gl.setPixelRatio(window.devicePixelRatio);
+    gl.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
     gl.setSize(size.width, size.height);
     gl.setClearColor(0xffaaff, 0);
-  }, []);
+  }, [gl, size.height, size.width]);
 
   return null;
 }

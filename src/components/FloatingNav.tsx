@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/utils/cn";
 import {
@@ -62,7 +63,13 @@ const FloatingNav = ({
         }}
       >
         <div className="flex items-center mr-2 sm:mr-4 md:mr-6">
-          <img src="/devora-logo.png" alt="Devora Logo" className="h-5 w-5 sm:h-6 sm:w-6 md:h-8 md:w-8 rounded-full mr-1 sm:mr-2" />
+          <Image
+            src="/devora-logo.webp"
+            alt="Devora Logo"
+            width={32}
+            height={32}
+            className="h-5 w-5 sm:h-6 sm:w-6 md:h-8 md:w-8 rounded-full mr-1 sm:mr-2"
+          />
           <span className="font-bold text-white text-sm sm:text-base md:text-lg tracking-wide">Devora</span>
         </div>
         <div className="flex items-center justify-center flex-1 space-x-2 sm:space-x-4 md:space-x-6">

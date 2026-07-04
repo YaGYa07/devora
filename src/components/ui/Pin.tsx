@@ -33,29 +33,36 @@ export const PinContainer = ({
   return (
     <div
       className={cn(
-        "relative group/pin z-50 cursor-pointer",
+        "relative group/pin z-50 w-full md:cursor-pointer",
         containerClassName
       )}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
     >
+      {/* Mobile: flat full-width card */}
+      <div className="w-full rounded-2xl border border-white/[0.1] bg-[#04071d] p-4 shadow-[0_8px_16px_rgb(0_0_0/0.4)] md:hidden">
+        {children}
+      </div>
+
+      {/* Desktop: 3D pin effect */}
       <div
         style={{
           perspective: "1000px",
           transform: "rotateX(70deg) translateZ(0deg)",
         }}
-        className="absolute left-1/2 top-1/2 ml-[0.09375rem] mt-4 -translate-x-1/2 -translate-y-1/2"
+        className="absolute left-1/2 top-1/2 ml-[0.09375rem] mt-4 hidden -translate-x-1/2 -translate-y-1/2 md:block"
       >
         <div
-          style={{
-            transform: transform,
-          }}
-          className="absolute left-1/2 top-1/2 flex items-start justify-start overflow-hidden  rounded-2xl  border border-white/[0.1] p-4 shadow-[0_8px_16px_rgb(0_0_0/0.4)] transition duration-700 group-hover/pin:border-white/[0.2]"
+          style={{ transform }}
+          className="absolute left-1/2 top-1/2 flex w-[570px] items-start justify-start overflow-hidden rounded-2xl border border-white/[0.1] p-4 shadow-[0_8px_16px_rgb(0_0_0/0.4)] transition duration-700 group-hover/pin:border-white/[0.2]"
         >
-          <div className={cn(" relative z-50 ", className)}>{children}</div>
+          <div className={cn("relative z-50 w-full", className)}>{children}</div>
         </div>
       </div>
-      <PinPerspective title={title} href={href} icon={icon} />
+
+      <div className="hidden md:block">
+        <PinPerspective title={title} href={href} icon={icon} />
+      </div>
     </div>
   );
 };
@@ -70,14 +77,14 @@ export const PinPerspective = ({
   icon?: React.ReactNode;
 }) => {
   return (
-    <motion.div className="pointer-events-none  z-[60] flex h-80 w-full items-center justify-center opacity-0 transition duration-500 group-hover/pin:opacity-100">
-      <div className=" inset-0 -mt-7 size-full flex-none">
+    <motion.div className="pointer-events-none z-[60] flex h-80 w-full items-center justify-center opacity-0 transition duration-500 group-hover/pin:opacity-100">
+      <div className="inset-0 -mt-7 size-full flex-none">
         <div className="absolute inset-x-0 top-0 flex justify-center">
           <a
             href={href}
-            target={"_blank"}
+            target="_blank"
+            rel="noopener noreferrer"
             className="relative z-10 flex items-center space-x-2 rounded-full bg-zinc-950 px-3 py-0.5 ring-1 ring-white/10"
-            onClick={() => console.log("clicked")}
           >
             <span className="relative z-20 flex items-center justify-center gap-1 py-0.5 text-xs font-bold text-white">
               {icon} {title}
@@ -105,7 +112,6 @@ export const PinPerspective = ({
               animate={{
                 opacity: [0, 1, 0.5, 0],
                 scale: 1,
-
                 z: 0,
               }}
               transition={{
@@ -113,7 +119,7 @@ export const PinPerspective = ({
                 repeat: Infinity,
                 delay: 0,
               }}
-              className="absolute left-1/2 top-1/2  size-[11.25rem] rounded-[50%] bg-sky-500/[0.08] shadow-[0_8px_16px_rgb(0_0_0/0.4)]"
+              className="absolute left-1/2 top-1/2 size-[11.25rem] rounded-[50%] bg-sky-500/[0.08] shadow-[0_8px_16px_rgb(0_0_0/0.4)]"
             ></motion.div>
             <motion.div
               initial={{
@@ -125,7 +131,6 @@ export const PinPerspective = ({
               animate={{
                 opacity: [0, 1, 0.5, 0],
                 scale: 1,
-
                 z: 0,
               }}
               transition={{
@@ -133,7 +138,7 @@ export const PinPerspective = ({
                 repeat: Infinity,
                 delay: 2,
               }}
-              className="absolute left-1/2 top-1/2  size-[11.25rem] rounded-[50%] bg-sky-500/[0.08] shadow-[0_8px_16px_rgb(0_0_0/0.4)]"
+              className="absolute left-1/2 top-1/2 size-[11.25rem] rounded-[50%] bg-sky-500/[0.08] shadow-[0_8px_16px_rgb(0_0_0/0.4)]"
             ></motion.div>
             <motion.div
               initial={{
@@ -145,7 +150,6 @@ export const PinPerspective = ({
               animate={{
                 opacity: [0, 1, 0.5, 0],
                 scale: 1,
-
                 z: 0,
               }}
               transition={{
@@ -153,16 +157,16 @@ export const PinPerspective = ({
                 repeat: Infinity,
                 delay: 4,
               }}
-              className="absolute left-1/2 top-1/2  size-[11.25rem] rounded-[50%] bg-sky-500/[0.08] shadow-[0_8px_16px_rgb(0_0_0/0.4)]"
+              className="absolute left-1/2 top-1/2 size-[11.25rem] rounded-[50%] bg-sky-500/[0.08] shadow-[0_8px_16px_rgb(0_0_0/0.4)]"
             ></motion.div>
           </>
         </div>
 
         <>
           <motion.div className="absolute bottom-1/2 right-1/2 h-20 w-px translate-y-[14px] bg-gradient-to-b from-transparent to-cyan-500 blur-[2px] group-hover/pin:h-40" />
-          <motion.div className="absolute bottom-1/2 right-1/2 h-20 w-px translate-y-[14px] bg-gradient-to-b from-transparent to-cyan-500 group-hover/pin:h-40  " />
+          <motion.div className="absolute bottom-1/2 right-1/2 h-20 w-px translate-y-[14px] bg-gradient-to-b from-transparent to-cyan-500 group-hover/pin:h-40" />
           <motion.div className="absolute bottom-1/2 right-1/2 z-40 size-[4px] translate-x-[1.5px] translate-y-[14px] rounded-full bg-cyan-600 blur-[3px]" />
-          <motion.div className="absolute bottom-1/2 right-1/2 z-40 size-[2px] translate-x-[0.5px] translate-y-[14px] rounded-full bg-cyan-300 " />
+          <motion.div className="absolute bottom-1/2 right-1/2 z-40 size-[2px] translate-x-[0.5px] translate-y-[14px] rounded-full bg-cyan-300" />
         </>
       </div>
     </motion.div>

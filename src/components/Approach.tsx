@@ -1,9 +1,16 @@
 "use client";
 
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import { AnimatePresence, motion } from "framer-motion";
 
-import { CanvasRevealEffect } from "./ui/CanvasRevealEffect";
+const CanvasRevealEffect = dynamic(
+  () =>
+    import("./ui/CanvasRevealEffect").then((m) => ({
+      default: m.CanvasRevealEffect,
+    })),
+  { ssr: false }
+);
 
 const Approach = () => {
   return (
@@ -39,7 +46,7 @@ const Approach = () => {
               [221, 255, 247],
             ]}
             dotSize={2}
-          />{" "}
+          />
         </Card>
         <Card
           title="Development & Launch"
